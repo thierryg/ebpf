@@ -17,7 +17,7 @@ Recording of the original (French) session: <https://www.youtube.com/watch?v=t9G
 | `slides/theme.css` | Slide layout and styles |
 | `slides/diagrams/*.dot` | Graphviz diagrams, rendered to SVG at build time |
 | `slides/images/` | Figures (translated to English or credited third-party figures) |
-| `labs/` | Ten self-contained labs: XDP, tracepoints, kprobes, uprobes, bpftrace, BCC, libbpf + ring buffer, tc — see [`labs/README.md`](labs/README.md) |
+| `labs/` | An **eBPF examples SDK**: ~100 examples organized by theme (tracing, networking, security, profiling, scheduling, maps, advanced, bpftrace), across libbpf, eunomia-bpf, BCC, bpftrace, Go and Rust — see [`labs/README.md`](labs/README.md) and [`labs/GETTING-STARTED.md`](labs/GETTING-STARTED.md) |
 | `references/` | Upstream projects, papers and talks used to prepare the session — see [`references/README.md`](references/README.md) |
 | `fr/ebpf-linux-slides.fr.pdf` | The original French deck, kept for reference |
 
@@ -98,7 +98,9 @@ VM or on a test machine.
   original deck. Author: Thierry GAYET — LinuX Maine association
   (<https://linuxmaine.org/>). Third-party figures are credited on each slide
   (ebpf.io, Cilium documentation, Brendan Gregg, Jan Engelhardt, Kyanos, …).
-- Labs: GPL-2.0 (SPDX headers in each file), except `labs/08-xdp-drop-icmp`,
-  derived from GPL-3.0 code (see its `LICENSE` and README).
+- Labs: the **curated** examples (marked ★) are GPL-2.0 (SPDX headers), except
+  the XDP ICMP filter, derived from GPL-3.0 code. The many upstream examples
+  keep their own licenses (MIT, Apache-2.0, GPL, …), copied into each example
+  directory; see `labs/README.md` for the per-source license map.
 - Examples walked through in section IX are quoted from
   [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) (MIT).

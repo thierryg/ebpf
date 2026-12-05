@@ -1728,25 +1728,25 @@ Source: Cilium documentation, "BPF Map Limitations"
 
 # IX. Hands-on Labs
 
-## Labs in this repository {.dense .tight}
+## Labs in this repository: an eBPF SDK {.xdense .tight}
 
-The `labs/` directory of this repository contains **clean, self-contained examples**, written for this course:
+The `labs/` directory is an **eBPF examples SDK**: ~100 examples organized **by theme**, spanning every toolchain (libbpf CO-RE, eunomia-bpf, BCC, bpftrace, Go, Rust). See `labs/README.md` (catalog) and `labs/GETTING-STARTED.md`.
 
-| Lab | Topic |
+| Theme | Covers |
 |---|---|
-| `labs/01-hello-xdp` | Minimal XDP program, loaded with `ip` or `bpftool` |
-| `labs/02-execve-tracer` | Trace every `execve()` with a tracepoint |
-| `labs/03-kprobe-tracefs` | Kprobe through tracefs, no eBPF code |
-| `labs/04-uprobe-tracefs` | Uprobe on bash `readline()` through tracefs |
-| `labs/05-bpftrace` | bpftrace one-liners and `.bt` scripts |
-| `labs/06-bcc` | BCC (Python) examples |
-| `labs/07-libbpf-ringbuf` | libbpf skeleton + ring buffer user-space loader |
-| `labs/08-xdp-drop-icmp` | XDP program that drops ICMP packets |
-| `labs/09-tc-ingress` | tc ingress program |
+| `labs/00-getting-started` | First programs in each toolchain |
+| `labs/tracing` | kprobes, uprobes, tracepoints, fentry, snoop tools |
+| `labs/networking` | XDP, tc, sockops, packet capture, load balancing |
+| `labs/security` | BPF LSM, access control, TLS inspection, detection |
+| `labs/profiling` | runqlat, profile, memleak, biopattern, funclatency |
+| `labs/scheduling` | sched_ext (scx) schedulers |
+| `labs/maps-and-data` | ring buffer, user ring buffer, bootstrap, BTF |
+| `labs/advanced` | kfuncs, HID-BPF, GPU, energy, Go/Rust/userspace, tools |
+| `labs/bpftrace` | bpftrace scripts and one-liners |
 
-Build them all with `make -C labs`. Loading and attaching programs requires root (or `CAP_BPF` + `CAP_PERFMON`/`CAP_NET_ADMIN`).
+Examples marked **★** in the catalog are curated and **build-tested** here: `make -C labs`. Upstream examples keep their original build files and licenses; build each with the toolchain named in its README. Loading programs requires root (or `CAP_BPF` + `CAP_PERFMON`/`CAP_NET_ADMIN`).
 
-The walkthrough examples in the rest of this section come from the upstream **bpf-developer-tutorial** by eunomia-bpf: <https://github.com/eunomia-bpf/bpf-developer-tutorial> (MIT license).
+The walkthrough examples in the rest of this section come from the upstream **bpf-developer-tutorial** by eunomia-bpf: <https://github.com/eunomia-bpf/bpf-developer-tutorial> (MIT license), also included in `labs/`.
 
 ## Prerequisites to install {.code}
 

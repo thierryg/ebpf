@@ -1,0 +1,21 @@
+# Makefile minimal pour compiler les objets BPF et le loader
+CLANG ?= clang
+BPF_CFLAGS = -g -O2 -target bpf -I/usr/include/x86_64-linux-gnu
+
+BPF_OBJS = hello.bpf.o hello-func.bpf.o
+
+all: $(BPF_OBJS) loader
+
+hello.bpf.o: hello.bpf.c
+	$(CLANG) $(BPF_CFLAGS) -c $< -o $@
+
+hello-func.bpf.o: hello-func.bpf.c
+	$(CLANG) $(BPF_CFLAGS) -c $< -o $@
+
+loader: loader_libbpf.c
+	gcc -o $@ loader_libbpf.c -lbpf -lelf -lz
+
+clean:
+	rm -f $(BPF_OBJS) loader
+
+.PHONY: all clean
