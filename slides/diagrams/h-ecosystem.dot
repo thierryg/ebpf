@@ -1,0 +1,17 @@
+// Families of eBPF observability tools, from ad hoc to always-on.
+digraph h_ecosystem {
+  rankdir=LR; bgcolor="transparent"; nodesep=0.18; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+        fillcolor="#eaf2ff", color="#2f5ea8", penwidth=1.2, margin="0.12,0.05"];
+  edge [color="#1b2f4e", penwidth=1.1, arrowsize=0.6];
+  k [label="Kernel hooks\ntracepoints · kprobes · fentry\nuprobes · USDT · perf_event", fillcolor="#fff4e0", color="#e8a33d"];
+  adhoc [label="Ad hoc analysis\nBCC tools · libbpf-tools\nbpftrace · perf (BPF mode)"];
+  prof  [label="Continuous profiling\nParca · Pyroscope\nOpenTelemetry eBPF profiler"];
+  apm   [label="Auto-instrumentation / APM\nOBI (Beyla) · OTel Go · Odigos\nPixie · Coroot · DeepFlow"];
+  met   [label="Metrics exporters\nebpf_exporter · Netdata\n(Kepler < 0.10)"];
+  k8s   [label="Kubernetes toolkits\nInspektor Gadget\n(kubectl-trace)"];
+  self  [label="Observing BPF itself\nbpftool prog show / profile\nbpftop", fillcolor="#f3e8ff", color="#7a4bb5"];
+  back  [label="Back ends\nPrometheus · OTLP collectors\nGrafana · Jaeger · pprof", fillcolor="#e8f6ea", color="#3c8d4a"];
+  k -> adhoc; k -> prof; k -> apm; k -> met; k -> k8s; k -> self;
+  prof -> back; apm -> back; met -> back;
+}

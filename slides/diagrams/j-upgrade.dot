@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#eaf2ff", color="#1f3a5f"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+  v1 [label="agent v1\n(exits)"]; v2 [label="agent v2\n(starts)"];
+  subgraph cluster_fs { label="/sys/fs/bpf/myapp (bpffs)"; fontname="DejaVu Sans"; fontsize=10; style="rounded,dashed"; color="#999999";
+    link [label="pinned link\nxdp_eth0", fillcolor="#fff4e0"];
+    maps [label="pinned maps\nconfig · counters · conntrack", fillcolor="#fff4e0"];
+  }
+  p1 [label="program v1"]; p2 [label="program v2"];
+  nic [label="eth0 XDP hook", fillcolor="#ffffff"];
+  v1 -> link [label="bpf_link__pin()"];
+  v1 -> maps [label="LIBBPF_PIN_BY_NAME"];
+  v2 -> maps [label="reuse (same fd)"];
+  v2 -> link [label="bpf_link__open() +\nbpf_link__update_program()"];
+  link -> p1 [style=dashed, label="before"]; link -> p2 [label="after (atomic)"];
+  nic -> link;
+  p2 -> maps [style=dotted, arrowhead=none];
+}

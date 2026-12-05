@@ -1,0 +1,30 @@
+// AF_XDP: one UMEM shared by four rings between user space and the kernel.
+digraph afxdp {
+  rankdir=LR;
+  bgcolor="transparent"; nodesep=0.25; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        fillcolor="#eaf2ff", color="#2f5ea8", penwidth=1.3, margin="0.14,0.06"];
+  edge [color="#1b2f4e", penwidth=1.2, arrowsize=0.7, fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_user {
+    label="user space"; fontname="DejaVu Sans"; fontsize=10; style="rounded,dashed"; color="#6b7280";
+    app [label="application\n(libxdp xsk API)", fillcolor="#e8f7ee", color="#2e8b57"];
+    umem [label="UMEM\npacket buffers (frames)\nshared with the kernel", fillcolor="#fff4e0", color="#e8a33d"];
+  }
+  subgraph cluster_rings {
+    label="rings (descriptors = UMEM offsets)"; fontname="DejaVu Sans"; fontsize=10; style="rounded,dashed"; color="#6b7280";
+    fill [label="FILL ring\nfree frames for RX"];
+    rx [label="RX ring\nreceived frames"];
+    tx [label="TX ring\nframes to send"];
+    comp [label="COMPLETION ring\nframes sent, reusable"];
+  }
+  subgraph cluster_kernel {
+    label="kernel"; fontname="DejaVu Sans"; fontsize=10; style="rounded,dashed"; color="#6b7280";
+    xdp [label="XDP program\nbpf_redirect_map(&xsks_map,\nrx_queue_index, XDP_PASS)", fillcolor="#fff4e0", color="#e8a33d"];
+    drv [label="driver queue\n(copy or zero-copy)", fillcolor="#e5e7eb", color="#6b7280"];
+  }
+  app -> fill [label=" produce"]; fill -> drv [label=" consume"];
+  drv -> xdp -> rx [label=" produce"]; rx -> app [label=" consume"];
+  app -> tx [label=" produce"]; tx -> drv [label=" consume"];
+  drv -> comp [label=" produce"]; comp -> app [label=" consume"];
+  app -> umem [dir=both, style=dashed, arrowhead=none];
+}

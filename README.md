@@ -11,7 +11,7 @@ Recording of the original (French) session: <https://www.youtube.com/watch?v=t9G
 
 | Path | What it is |
 |---|---|
-| `slides/ebpf-linux-slides.md` | **Source** of the deck (pandoc Markdown, ~300 slides) |
+| `slides/ebpf-linux-slides.md` | **Source** of the deck (pandoc Markdown, ~600 slides) |
 | `slides/ebpf-linux-slides.pdf` | Built deck (16:9) |
 | `slides/build-slides.sh` | Markdown → HTML → PDF build script (pandoc + Chrome or WeasyPrint) |
 | `slides/theme.css` | Slide layout and styles |
@@ -23,24 +23,25 @@ Recording of the original (French) session: <https://www.youtube.com/watch?v=t9G
 
 ## Outline
 
-1. Introduction — BPF, cBPF and eBPF, history, ecosystem
-2. Use cases — who uses eBPF
-3. Netfilter hooks — the Linux network stack
-4. Kprobes and uprobes — dynamic instrumentation through tracefs
-5. eBPF architecture — ISA, program types, verifier, maps, helpers, loading, security
-6. Why eBPF?
-7. Life of a packet in eBPF (Cilium datapath)
-8. eBPF maps — limits and connection tracking
-9. Hands-on labs — eunomia-bpf tutorial walkthrough and the labs of this repository
-10. BCC
-11. bpftrace
-12. bpftool — including building it from source
-13. iproute2 — loading XDP and tc programs with `ip` and `tc`
-14. libbpf — API, data structures, skeletons
-15. Debugging
-16. Tools: Kyanos
-17. Glossary
-18. Further reading
+The deck (~600 slides) is meant as a **technical reference** on eBPF under Linux:
+sections I–XVI follow the original training session, sections XVII–XXII cover
+the whole tool ecosystem, and the last three sections are reference material.
+
+| # | Section | # | Section |
+|---|---|---|---|
+| I | Introduction — BPF, cBPF and eBPF, history, ecosystem | XIV | libbpf — API and data structures |
+| II | Use cases | XV | Debugging |
+| III | Netfilter hooks — the Linux network stack | XVI | Tools: Kyanos |
+| IV | Kprobes and uprobes | XVII | Development toolchains and libraries — clang/GCC, BTF, CO-RE, libbpf-bootstrap, cilium/ebpf, libbpfgo, Aya, libbpf-rs, eunomia-bpf, user-space runtimes |
+| V | eBPF architecture — ISA, program types, verifier, maps, helpers, security | XVIII | Kernel reference — `bpf()` commands, program types, `SEC()` names, map types, helpers, kfuncs, ISA, verifier limits and errors, feature matrix, privileges, sysctls, Kconfig |
+| VI | Why eBPF? | XIX | The networking ecosystem — XDP, AF_XDP, libxdp/xdp-tools, tc/tcx/netkit, Cilium/Hubble, Calico, Katran, LoxiLB, sockops/sk_msg, pwru, Retis |
+| VII | Life of a packet in eBPF (Cilium datapath) | XX | Observability, tracing and profiling — BCC and libbpf-tools catalogs, bpftrace cheat sheets, USDT, continuous profilers, eBPF APM (OBI/Beyla, Pixie, Coroot…), exporters, Inspektor Gadget |
+| VIII | eBPF maps | XXI | Security — BPF LSM, seccomp, Landlock, Falco, Tetragon, Tracee, KubeArmor, systemd, threat model, auditing, hardening |
+| IX | Hands-on labs | XXII | Kernel extensibility, testing and operations — struct_ops, sched_ext, HID-BPF, iterators, modern BPF, test runs, veristat, virtme-ng, packaging, bpfman, Kubernetes, tool selection guide, learning path |
+| X | BCC | XXIII | **Glossary** — 140 terms, A to Z |
+| XI | bpftrace | XXIV | Further reading — diagrams and links by topic |
+| XII | bpftool | XXV | **Bibliography** — papers, specifications, books, reports, talks |
+| XIII | iproute2 | | |
 
 ## Building the slides
 
@@ -83,6 +84,10 @@ VM or on a test machine.
   `/sys/kernel/tracing`, `bpftool … autoattach`, the real libbpf `*_opts`
   fields and `LIBBPF_OPTS`, `sudo ulimit` (a shell builtin), seccomp-bpf being
   classic BPF, bpfilter removed from mainline, updated links.
+- Sections XVII–XXV are new: a description of the tools around eBPF, kernel
+  reference tables, a glossary and a bibliography. Facts were checked against
+  the kernel/libbpf headers, the tools' `--help` and upstream documentation;
+  version numbers that could not be confirmed are worded cautiously.
 - The cloned third-party repositories and the kernel source tree used during the
   session are not copied: they are referenced in `references/README.md`, and the
   labs are new, minimal examples written for this repository.

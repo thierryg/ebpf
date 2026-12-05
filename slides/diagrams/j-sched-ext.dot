@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#eaf2ff", color="#1f3a5f"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+  wake [label="task wakes up\nor is preempted", fillcolor="#ffffff"];
+  sel [label="ops.select_cpu()\npick a CPU, maybe\ndirect-dispatch"];
+  enq [label="ops.enqueue()\nscx_bpf_dsq_insert()"];
+  dsq [label="dispatch queues (DSQs)\nSCX_DSQ_LOCAL · SCX_DSQ_GLOBAL\ncustom DSQs (FIFO / vtime)", fillcolor="#fff4e0"];
+  disp [label="ops.dispatch()\nCPU is idle: move tasks\nto its local DSQ"];
+  run [label="CPU runs the task\nfor its time slice", fillcolor="#ffffff"];
+  wd [label="watchdog / error / SysRq-S\n→ back to the fair class", fillcolor="#ffe0e0"];
+  wake -> sel -> enq -> dsq -> disp -> run;
+  run -> wake [label="slice expired", style=dashed];
+  dsq -> wd [style=dotted, arrowhead=none];
+}

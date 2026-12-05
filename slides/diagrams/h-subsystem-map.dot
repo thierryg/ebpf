@@ -1,0 +1,44 @@
+// Observability tools by subsystem (BCC / libbpf-tools names), in the spirit of
+// Brendan Gregg's "Linux bcc/BPF tracing tools" map. Drawn for this deck.
+digraph h_subsystem_map {
+  rankdir=TB; bgcolor="transparent"; nodesep=0.12; ranksep=0.16; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12,
+        fillcolor="#eaf2ff", color="#2f5ea8", penwidth=1.1, margin="0.08,0.03"];
+  edge [color="#9fb3d1", arrowhead=none, penwidth=1.0];
+
+  subgraph cluster_user {
+    label="User space"; fontname="DejaVu Sans"; fontsize=10; style="rounded,dashed"; color="#7a8aa6";
+    apps    [label="Applications / runtimes\nucalls · uflow · ugc · uobjnew\nmemleak -p · bpftrace usdt: / uprobe:"];
+    libs    [label="System libraries (libc, OpenSSL, GnuTLS)\nsslsniff · gethostlatency · bashreadline"];
+  }
+  subgraph cluster_kernel {
+    label="Kernel"; fontname="DejaVu Sans"; fontsize=10; style="rounded,dashed"; color="#7a8aa6";
+    sci   [label="System call interface\nsyscount · execsnoop · exitsnoop · opensnoop · killsnoop · statsnoop", fillcolor="#fff4e0", color="#e8a33d"];
+    sched [label="Scheduler\nrunqlat · runqlen · runqslower · cpudist\noffcputime · wakeuptime · threadsnoop"];
+    vfs   [label="VFS · page cache\nvfsstat · filetop · filelife · fileslower\ncachestat · dcsnoop"];
+    fs    [label="File systems\next4slower · xfsslower · btrfsslower\next4dist · fsslower · fsdist"];
+    blk   [label="Block layer\nbiolatency · biosnoop · biotop · bitesize · biopattern"];
+    vm    [label="Virtual memory\nmemleak · oomkill · slabratetop · drsnoop · shmsnoop"];
+    sock  [label="Sockets / TCP / UDP\ntcpconnect · tcpaccept · tcplife · tcpstates\ntcpretrans · tcprtt · tcptop · tcpconnlat"];
+    net   [label="Net device · drivers\nsoftirqs · hardirqs · (XDP, tc, see networking)"];
+  }
+  subgraph cluster_hw {
+    label="Hardware"; fontname="DejaVu Sans"; fontsize=10; style="rounded,dashed"; color="#7a8aa6";
+    cpu  [label="CPUs\nprofile · llcstat · cpufreq", fillcolor="#e8f6ea", color="#3c8d4a"];
+    disk [label="Disks\nbiolatency -D · mdflush", fillcolor="#e8f6ea", color="#3c8d4a"];
+    nic  [label="NICs\nsoftirqs · netqtop", fillcolor="#e8f6ea", color="#3c8d4a"];
+  }
+  multi [label="Any function or event\nfunccount · funclatency · stackcount · trace · argdist\nbpftrace one-liners", fillcolor="#f3e8ff", color="#7a4bb5"];
+
+  apps -> libs -> sci;
+  sci -> sched; sci -> vfs; sci -> sock; sci -> vm;
+  vfs -> fs -> blk -> disk;
+  sock -> net -> nic;
+  sched -> cpu;
+  {rank=same; sched; vfs; sock; vm;}
+  {rank=same; fs; net;}
+  {rank=same; cpu; nic; disk;}
+  blk -> cpu [style=invis];
+  apps -> multi [style=invis];
+  {rank=same; apps; multi;}
+}

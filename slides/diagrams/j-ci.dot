@@ -1,0 +1,12 @@
+digraph G {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#eaf2ff", color="#1f3a5f"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+  build [label="build\nclang -target bpf\n(pinned LLVM)"];
+  lint [label="static checks\nskeleton compiles\nbpftool gen object"];
+  vs [label="veristat\ninsns / states vs\nprevious release", fillcolor="#fff4e0"];
+  vm [label="kernel matrix in VMs\nvmtest / virtme-ng\n5.15 · 6.1 · 6.6 · 6.12 · latest"];
+  tr [label="BPF_PROG_TEST_RUN\nunit tests\n+ end-to-end tests"];
+  ok [label="artifact\nstatic binary + BTF", fillcolor="#ffffff"];
+  build -> lint -> vs -> vm -> tr -> ok;
+}

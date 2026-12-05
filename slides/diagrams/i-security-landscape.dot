@@ -1,0 +1,31 @@
+// eBPF security tools: where the decision is taken, and whether they detect or enforce.
+digraph seclandscape {
+  rankdir=LR; bgcolor="transparent"; nodesep=0.22; ranksep=0.5; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        fillcolor="#eaf2ff", color="#2f5ea8", penwidth=1.3, margin="0.14,0.07"];
+  edge [color="#1b2f4e", penwidth=1.1, arrowsize=0.7, fontname="DejaVu Sans", fontsize=9];
+
+  ev [label="kernel events\nsyscalls, LSM hooks,\nkprobes, tracepoints,\ncgroup hooks", fillcolor="#f3f4f6", color="#6b7280"];
+
+  subgraph cluster_detect {
+    label="DETECT  (observe, alert)"; fontname="DejaVu Sans Bold"; fontsize=11;
+    style="rounded,dashed"; color="#2f5ea8";
+    falco [label="Falco\nrules evaluated in user space"];
+    tracee [label="Tracee\nevents + signatures"];
+    sysmon [label="Sysmon for Linux\nXML config, syslog"];
+    pulsar [label="Pulsar\nRust, embedded / IoT"];
+  }
+  subgraph cluster_enforce {
+    label="ENFORCE  (block in the kernel)"; fontname="DejaVu Sans Bold"; fontsize=11;
+    style="rounded,dashed"; color="#b45309";
+    tetragon [label="Tetragon\nin-kernel filters,\nSigkill / Override", fillcolor="#fff4e0", color="#e8a33d"];
+    kubearmor [label="KubeArmor\nBPF LSM or AppArmor", fillcolor="#fff4e0", color="#e8a33d"];
+    systemd [label="systemd units\ncgroup BPF + BPF LSM", fillcolor="#fff4e0", color="#e8a33d"];
+    lsm [label="custom BPF LSM\nprograms (libbpf)", fillcolor="#fff4e0", color="#e8a33d"];
+  }
+  out [label="SIEM / alerting\nfalcosidekick, JSON,\ngRPC, syslog", fillcolor="#f3f4f6", color="#6b7280"];
+
+  ev -> falco; ev -> tracee; ev -> sysmon; ev -> pulsar;
+  ev -> tetragon; ev -> kubearmor; ev -> systemd; ev -> lsm;
+  falco -> out; tracee -> out; sysmon -> out; pulsar -> out; tetragon -> out; kubearmor -> out;
+}

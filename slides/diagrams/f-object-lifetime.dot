@@ -1,0 +1,21 @@
+digraph lifetime {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#eef3fb", color="#1f3a5f"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#1f3a5f"];
+  subgraph cluster_us { label="user space / bpffs"; fontname="DejaVu Sans"; fontsize=10; color="#b0b8c4"; style=dashed;
+    fd   [label="process FD\n(loader, skeleton)"];
+    pin  [label="bpffs pin\n/sys/fs/bpf/..."];
+  }
+  subgraph cluster_k { label="kernel objects (refcounted)"; fontname="DejaVu Sans"; fontsize=10; color="#b0b8c4"; style=dashed;
+    link [label="bpf_link", fillcolor="#fff4d6"];
+    prog [label="program", fillcolor="#e3f4e8"];
+    map  [label="map", fillcolor="#e3f4e8"];
+  }
+  hook [label="hook\n(XDP, tcx, cgroup,\nfentry, LSM...)", shape=ellipse, fillcolor="#fde8e8"];
+  legacy [label="legacy attach\n(netlink XDP, tc filter,\nBPF_PROG_ATTACH)", fillcolor="#f2f2f2"];
+  fd -> link [label="holds"]; pin -> link [label="holds"];
+  fd -> prog; fd -> map; pin -> prog; pin -> map;
+  link -> prog [label="holds"]; link -> hook [label="attaches"];
+  legacy -> prog [label="holds (no owner)"]; legacy -> hook [style=dashed];
+  prog -> map [label="uses"];
+}
