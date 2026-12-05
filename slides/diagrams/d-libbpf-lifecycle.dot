@@ -1,0 +1,14 @@
+// libbpf object life cycle: open -> (prepare) -> load -> attach -> run -> destroy.
+digraph libbpf_lifecycle {
+  rankdir=LR; bgcolor="transparent"; nodesep=0.3; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        fillcolor="#eaf2ff", color="#2f5ea8", penwidth=1.4, margin="0.15,0.08"];
+  edge [color="#1b2f4e", penwidth=1.2, arrowsize=0.7, fontname="DejaVu Sans", fontsize=9];
+  open    [label="open\nbpf_object__open_file()\nskel__open()"];
+  tune    [label="adjust before load\nmap sizes, autoload,\nglobal variables (rodata)", style="rounded,dashed,filled", fillcolor="#ffffff"];
+  load    [label="load\nbpf_object__load()\nskel__load()\n(maps created, CO-RE\nrelocations, verifier, JIT)"];
+  attach  [label="attach\nbpf_program__attach*()\nskel__attach()\n→ struct bpf_link"];
+  run     [label="run\nmaps, ring buffer,\nperf buffer"];
+  destroy [label="destroy\nbpf_link__destroy()\nbpf_object__close()\nskel__destroy()", fillcolor="#fff4e0", color="#e8a33d"];
+  open -> tune -> load -> attach -> run -> destroy;
+}

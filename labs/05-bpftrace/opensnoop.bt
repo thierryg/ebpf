@@ -1,0 +1,8 @@
+#!/usr/bin/env bpftrace
+// opensnoop.bt -- files opened by every process (openat syscall).
+//   sudo bpftrace opensnoop.bt
+// bpftrace >= 0.21 syntax; with older versions use args->filename.
+tracepoint:syscalls:sys_enter_openat
+{
+	printf("%-6d %-16s %s\n", pid, comm, str(args.filename));
+}

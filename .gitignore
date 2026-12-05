@@ -1,0 +1,24 @@
+# Build intermediates (slides/build-slides.sh)
+slides/build/
+*.pdf.tmp.*
+
+# Lab build products (labs/*/Makefile)
+labs/include/vmlinux.h
+labs/*/*.o
+labs/*/*.skel.h
+labs/07-libbpf-ringbuf/execsnoop
+labs/08-xdp-drop-icmp/simple_filter
+labs/10-kyanos/kyanos/
+labs/tools/bpftool-build/
+__pycache__/
+*.pyc
+
+# Third-party library: kept locally, not versioned (see references/README.md)
+references/library/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

@@ -1,0 +1,30 @@
+#!/usr/bin/env bpftrace
+// disklatency.bt -- block I/O latency, linear histogram printed every 5 s.
+//   sudo bpftrace disklatency.bt
+//
+// Uses the stable block tracepoints: request issued to the driver -> completed.
+// (The kprobe on blk_account_io_start used in older examples breaks on kernels
+// where that function is inlined or renamed.)
+tracepoint:block:block_rq_issue
+{
+	@start[args.dev, args.sector] = nsecs;
+}
+
+tracepoint:block:block_rq_complete
+/@start[args.dev, args.sector]/
+{
+	@usecs = lhist((nsecs - @start[args.dev, args.sector]) / 1000, 0, 100000, 5000);
+	delete(@start[args.dev, args.sector]);
+}
+
+interval:s:5
+{
+	time("%H:%M:%S block I/O latency (us):\n");
+	print(@usecs);
+	clear(@usecs);
+}
+
+END
+{
+	clear(@start);
+}

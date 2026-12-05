@@ -1,0 +1,14 @@
+#!/usr/bin/env bpftrace
+// syscall-latency.bt -- latency histogram of read() in nanoseconds.
+//   sudo bpftrace syscall-latency.bt          (Ctrl-C prints the histogram)
+tracepoint:syscalls:sys_enter_read
+{
+	@start[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_exit_read
+/@start[tid]/
+{
+	@read_ns = hist(nsecs - @start[tid]);
+	delete(@start[tid]);
+}

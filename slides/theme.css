@@ -1,0 +1,142 @@
+/* 16:9 slide theme for slides/*.md, rendered by build-slides.sh.
+ * Page: 254 x 142.875 mm (10 x 5.625 in). One "## " section = one slide. */
+
+@page { size: 254mm 142.875mm; margin: 0; }
+
+:root {
+  --navy: #1b2f4e;
+  --blue: #2f5ea8;
+  --accent: #e8a33d;
+  --ink: #1d1d1f;
+  --muted: #6b7280;
+  --code-bg: #f4f6f9;
+  --slide-w: 254mm;
+  --slide-h: 142.875mm;
+}
+
+html { font-size: 15pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; padding: 0; max-width: none;
+  font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+  color: var(--ink); line-height: 1.32;
+}
+a { color: var(--blue); text-decoration: none; }
+
+/* ---- Title slide (pandoc title block) ---------------------------------- */
+header#title-block-header {
+  box-sizing: border-box;
+  width: var(--slide-w); height: var(--slide-h);
+  padding: 30mm 22mm 0 22mm;
+  background: linear-gradient(135deg, #14233b 0%, #1b2f4e 55%, #2f5ea8 100%);
+  color: #fff; page-break-after: always; break-after: page;
+  position: relative; overflow: hidden;
+}
+header#title-block-header::after {
+  content: ""; position: absolute; left: 22mm; top: 24mm;
+  width: 28mm; height: 1.6mm; background: var(--accent);
+}
+header#title-block-header .title { font-size: 30pt; margin: 0 0 5mm 0; line-height: 1.15; color: #fff; }
+header#title-block-header .subtitle { font-size: 16pt; font-weight: normal; color: #cdd9ec; margin: 0 0 12mm 0; }
+header#title-block-header .author { font-size: 12pt; color: #fff; margin: 0; }
+header#title-block-header .date { font-size: 11pt; color: #cdd9ec; margin: 1.5mm 0 0 0; }
+
+/* ---- Section dividers ("# ") ------------------------------------------- */
+section.level1 > h1 {
+  box-sizing: border-box;
+  width: var(--slide-w); height: var(--slide-h); margin: 0;
+  padding: 52mm 22mm 0 22mm;
+  background: var(--navy); color: #fff;
+  font-size: 30pt; font-weight: bold;
+  page-break-after: always; break-after: page;
+  border-left: 6mm solid var(--accent);
+}
+
+/* ---- Content slides ("## ") -------------------------------------------- */
+section.level2 {
+  box-sizing: border-box;
+  width: var(--slide-w); height: var(--slide-h);
+  padding: 0 14mm 9mm 14mm;
+  overflow: hidden; position: relative;
+  page-break-after: always; break-after: page;
+  page-break-inside: avoid; break-inside: avoid;
+}
+section.level2 > h2 {
+  margin: 0 -14mm 4.5mm -14mm; padding: 6mm 14mm 3.5mm 14mm;
+  font-size: 19pt; color: var(--navy);
+  border-bottom: 0.7mm solid var(--accent);
+  background: #f7f9fc;
+}
+/* footer: deck name on the left of each content slide */
+section.level2::after {
+  content: "eBPF on GNU/Linux";
+  position: absolute; left: 14mm; bottom: 3.5mm;
+  font-size: 7pt; color: var(--muted);
+}
+section.level2 h3 { font-size: 13pt; color: var(--blue); margin: 2mm 0 1.5mm 0; }
+section.level2 p { margin: 1.5mm 0; }
+section.level2 ul, section.level2 ol { margin: 1mm 0; padding-left: 6mm; }
+section.level2 li { margin: 0.8mm 0; }
+section.level2 li::marker { color: var(--accent); }
+strong { color: var(--navy); }
+
+/* Density variants */
+section.dense { font-size: 12.5pt; }
+section.dense > h2 { font-size: 19pt; }
+section.xdense { font-size: 11pt; }
+section.xdense > h2 { font-size: 19pt; }
+
+/* ---- Code ---------------------------------------------------------------- */
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.86em; background: var(--code-bg); padding: 0 0.15em; border-radius: 1mm; }
+pre {
+  font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt; line-height: 1.3;
+  background: var(--code-bg); border-left: 1mm solid var(--blue);
+  border-radius: 1mm; padding: 2mm 3mm; margin: 2mm 0;
+  white-space: pre-wrap; word-break: break-word; overflow: hidden;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+section.code pre { font-size: 8pt; }
+section.xcode pre { font-size: 6.8pt; line-height: 1.22; }
+
+/* ---- Tables -------------------------------------------------------------- */
+table { border-collapse: collapse; width: 100%; font-size: 0.8em; margin: 2mm 0; }
+th { background: var(--navy); color: #fff; text-align: left; }
+th, td { border: 0.3mm solid #d3dbe7; padding: 1mm 2mm; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f7f9fc; }
+
+/* ---- Layout helpers ------------------------------------------------------ */
+.columns { display: flex; gap: 8mm; align-items: flex-start; }
+.column { flex: 1 1 0; min-width: 0; }
+.column[style*="width"] { flex: 0 0 auto; }  /* {.column width="NN%"} */
+.notes { display: none; }
+.tip, .warn {
+  border-radius: 1.5mm; padding: 2mm 4mm; margin: 2.5mm 0;
+  font-size: 0.92em;
+}
+.tip { background: #eaf2ff; border-left: 1.2mm solid var(--blue); }
+.warn { background: #fff4e0; border-left: 1.2mm solid var(--accent); }
+.tip > :first-child, .warn > :first-child { margin-top: 0; }
+.tip > :last-child, .warn > :last-child { margin-bottom: 0; }
+.small { font-size: 0.8em; color: var(--muted); }
+.center { text-align: center; }
+
+/* ---- Images -------------------------------------------------------------- */
+section.level2 img { max-width: 100%; max-height: 92mm; display: block; margin: 1mm auto; }
+section.image img { max-height: 104mm; }
+.column img { max-height: 92mm; }
+section.level2 p:has(> img:only-child) { margin: 0; }
+
+/* ---- Pandoc defaults to neutralize -------------------------------------- */
+nav#TOC { display: none; }
+
+/* ---- Figure credit under third-party infographics ----------------------- */
+.credit { font-size: 7.5pt; color: var(--muted); text-align: center; margin: 0.5mm 0 0 0; }
+section.image .credit { margin-top: 0; }
+
+/* Screenshot + caption slides ("## Title {.shot}") */
+section.shot img { max-height: 80mm; }
+section.shot p { text-align: center; }
+section.image .column img { max-height: 96mm; }
+
+/* Table-heavy slides ("## Title {.tight}", combine with .dense/.xdense) */
+section.tight table { font-size: 0.74em; line-height: 1.22; }
+section.tight th, section.tight td { padding: 0.5mm 1.5mm; }

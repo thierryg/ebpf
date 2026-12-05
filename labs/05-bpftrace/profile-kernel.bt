@@ -1,0 +1,14 @@
+#!/usr/bin/env bpftrace
+// profile-kernel.bt -- sample kernel stacks at 99 Hz for 10 s, then print the
+// most frequent ones (input for a flame graph).
+//   sudo bpftrace profile-kernel.bt > stacks.txt
+profile:hz:99
+/!(pid == 0)/
+{
+	@stacks[kstack] = count();
+}
+
+interval:s:10
+{
+	exit();
+}

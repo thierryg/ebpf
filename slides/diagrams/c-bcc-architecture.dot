@@ -1,0 +1,22 @@
+// BCC: tools and language front ends in user space, BPF programs in the kernel.
+digraph bcc {
+  rankdir=TB; bgcolor="transparent"; nodesep=0.3; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12,
+        fillcolor="#eaf2ff", color="#2f5ea8", penwidth=1.4, margin="0.18,0.10"];
+  edge [color="#1b2f4e", penwidth=1.3, arrowsize=0.8, fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_user {
+    label="user space"; fontname="DejaVu Sans"; fontsize=11; style="rounded,dashed"; color="#6b7280";
+    t1 [label="bcc tool\n(execsnoop, opensnoop, ...)"];
+    t2 [label="your script"];
+    bcc [label="bcc library\nPython / Lua / C++ front ends\n+ embedded Clang/LLVM", fillcolor="#fff4e0", color="#e8a33d"];
+  }
+  subgraph cluster_kernel {
+    label="kernel"; fontname="DejaVu Sans"; fontsize=11; style="rounded,dashed"; color="#6b7280";
+    bpf [label="BPF programs\n+ maps"];
+    ev [label="events\n(kprobes, uprobes,\ntracepoints, perf, XDP)"];
+  }
+  t1 -> bcc; t2 -> bcc;
+  bcc -> bpf [label=" bpf() syscall"];
+  ev -> bpf [dir=none];
+  bpf -> bcc [label=" maps, perf/ring buffers", style=dashed];
+}

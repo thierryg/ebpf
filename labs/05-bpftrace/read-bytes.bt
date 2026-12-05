@@ -1,0 +1,8 @@
+#!/usr/bin/env bpftrace
+// read-bytes.bt -- bytes returned by read() per process, printed on Ctrl-C.
+//   sudo bpftrace read-bytes.bt
+tracepoint:syscalls:sys_exit_read
+/args.ret > 0/
+{
+	@bytes[comm] = sum(args.ret);
+}
